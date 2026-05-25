@@ -1,5 +1,13 @@
 <!-- ======= Sidebar ======= -->
 <aside id="sidebar" class="sidebar">
+    <?php if (session()->get('isLoggedIn')): ?>
+<li class="nav-item">
+    <a class="nav-link <?php echo (uri_string() == 'profile') ? "" : "collapsed" ?>" href="<?= base_url('profile') ?>">
+        <i class="bi bi-person-circle"></i>
+        <span>Profile</span>
+    </a>
+</li>
+<?php endif; ?>
 
     <ul class="sidebar-nav" id="sidebar-nav">
 
@@ -29,6 +37,17 @@
         <?php
         }
         ?>
+
+        <!-- ========== TAMBAHKAN MENU PROFILE DI SINI ========== -->
+        <?php if (session()->get('isLoggedIn')): ?>
+        <li class="nav-item">
+            <a class="nav-link <?php echo (uri_string() == 'profile') ? "" : "collapsed" ?>" href="<?= base_url('profile') ?>">
+                <i class="bi bi-person-circle"></i>
+                <span>Profile</span>
+            </a>
+        </li><!-- End Profile Nav -->
+        <?php endif; ?>
+
     </ul>
 
 </aside><!-- End Sidebar-->
